@@ -1,6 +1,3 @@
-Comparison with AppAuth for Android 
-===================================
-
 This page compares [AppAuth for Android by OpenID](https://github.com/openid/AppAuth-Android) with this SDK.
 
 ### Methods of authorization
