@@ -18,4 +18,15 @@ App Links is a nice feature which solves the problem of callback interception, b
 
 ### Comparison of artifacts
 
+Because the AppAuth SDK has the `support:customtabs` library as a dependency, it's method count is above 10 000. Luckily almost all of these comes from the `support-v4` library, which is already available in 99% of the apps, so if we don't count that, we get a method count under 1000, and an aar size around 100KB, which is fairly small.
 
+The same is the case with nonweb-sso-android. Because we use the annotations library to make add some friendly checks to the code, the `support-v4` library is pulled in here as well. If we don't count that, we get a method count of 54 and an aar size of 8KB.
+
+The size of both libraries is small enough to not be a problem when integrating any of the two.
+
+### API
+
+The AppAuth SDK gives you a lot of customizability, but you also need to use more code to integrate it.
+In nonweb-sso-android, the integration can be done by one method call, and the app will use an activity from the library to handle the state changes and callbacks. AppAuth asks you to do this yourself by wiring the calls into your own activity, this way you have more control over what happens, but it takes more time and effort to get it up running.
+
+An extra thing to note is that the AppAuth SDK has built in OpenID support. This means that it can also integrate with OpenID providers such as Facebook, Google, Twitter, allowing users to log in with their 3rd party accounts into your app.
